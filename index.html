@@ -2,83 +2,137 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Ghassan</title>
+<title>عيد ميلاد غسان 🎂</title>
 
 <style>
 body{
-    margin:0;
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-    color:white;
-    font-family:Tahoma,sans-serif;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    overflow:hidden;
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:tahoma;
+background: radial-gradient(circle at top,#1a1a1a,#000);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .card{
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(12px);
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    width:90%;
-    max-width:600px;
-    box-shadow:0 0 30px rgba(0,0,0,.4);
+text-align:center;
+padding:30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,215,0,0.3);
+border-radius:20px;
+box-shadow:0 0 40px rgba(255,215,0,0.2);
+width:90%;
+max-width:500px;
+animation:fadeIn 2s ease;
 }
 
 h1{
-    font-size:45px;
-    color:#FFD700;
+color:gold;
+font-size:40px;
+animation:glow 2s infinite alternate;
 }
 
 p{
-    font-size:22px;
-    line-height:1.8;
+font-size:18px;
+line-height:1.8;
 }
 
 button{
-    margin-top:25px;
-    padding:15px 35px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    background:#ff4757;
-    color:white;
-    cursor:pointer;
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:gold;
+color:black;
+font-size:18px;
 }
 
-canvas{
-    position:fixed;
-    top:0;
-    left:0;
-    pointer-events:none;
+.balloon{
+position:absolute;
+bottom:-100px;
+width:30px;
+height:40px;
+background:red;
+border-radius:50%;
+animation:float 6s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 5px gold;}
+100%{text-shadow:0 0 20px gold;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:gold;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(120vh) rotate(360deg);}
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="canvas"></canvas>
-
 <div class="card">
 <h1>🎂 عيد ميلاد سعيد يا غسان 🎉</h1>
 
 <p>
-كل عام وأنت بألف خير يا صديقي العزيز ❤️<br><br>
-
-أتمنى لك سنة مليئة بالسعادة والنجاح وتحقيق كل أحلامك.
-الله يحفظك ويديم ضحكتك، وعقبال 100 سنة.
+كل عام وأنت بألف خير يا غسان ❤️<br>
+أتمنى لك سنة مليانة نجاح وسعادة وتحقيق أحلامك.
 </p>
 
-<button onclick="celebrate()">اضغط هنا 🎁</button>
+<button onclick="playMusic()">شغل الموسيقى 🎵</button>
 </div>
 
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a9f1c7.mp3?filename=happy-birthday-to-you-piano-version-11290.mp3">
+</audio>
+
 <script>
-function celebrate(){
-    alert("🎉 كل عام وأنت بألف خير يا غسان ❤️");
+// موسيقى
+function playMusic(){
+document.getElementById("music").play();
+}
+
+// بالونات
+for(let i=0;i<15;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+b.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(b);
+}
+
+// كونفيتي
+for(let i=0;i<40;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+c.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(c);
 }
 </script>
 
