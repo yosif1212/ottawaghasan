@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ghassan</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    font-family:Tahoma,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 0 30px rgba(0,0,0,.4);
+}
+
+h1{
+    font-size:45px;
+    color:#FFD700;
+}
+
+p{
+    font-size:22px;
+    line-height:1.8;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#ff4757;
+    color:white;
+    cursor:pointer;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+<h1>🎂 عيد ميلاد سعيد يا غسان 🎉</h1>
+
+<p>
+كل عام وأنت بألف خير يا صديقي العزيز ❤️<br><br>
+
+أتمنى لك سنة مليئة بالسعادة والنجاح وتحقيق كل أحلامك.
+الله يحفظك ويديم ضحكتك، وعقبال 100 سنة.
+</p>
+
+<button onclick="celebrate()">اضغط هنا 🎁</button>
+</div>
+
+<script>
+function celebrate(){
+    alert("🎉 كل عام وأنت بألف خير يا غسان ❤️");
+}
+</script>
+
+</body>
+</html>
